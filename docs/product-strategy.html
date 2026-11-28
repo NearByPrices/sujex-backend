@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Sujex Product Roadmap</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;450;500;600&display=swap">
+<style>
+/* === TOKENS === */
+:root {
+  /* Layout: full-width header with constrained content, card-heavy sections */
+  --bg: #F7F6F3;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F0EEE9;
+  --fg: #1A1917;
+  --fg-2: #4A4845;
+  --fg-3: #8A8580;
+  --accent: #2D5BE3;
+  --accent-bg: #EEF2FD;
+  --accent-fg: #1A3BA8;
+  --green: #1A7A4A;
+  --green-bg: #E8F5EE;
+  --amber: #A05A00;
+  --amber-bg: #FFF3E0;
+  --red: #C0392B;
+  --red-bg: #FDECEA;
+  --border: #E2DFD8;
+  --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-lg: 0 2px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.07);
+  --radius: 12px;
+  --radius-sm: 7px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F0F0E;
+    --bg-card: #1A1917;
+    --bg-subtle: #232220;
+    --fg: #F0EDE8;
+    --fg-2: #B0ADA8;
+    --fg-3: #6A6762;
+    --accent: #5B82F5;
+    --accent-bg: #1A2340;
+    --accent-fg: #A0B8FF;
+    --green: #3DC878;
+    --green-bg: #0D2518;
+    --amber: #FFB347;
+    --amber-bg: #2A1800;
+    --red: #FF6B5B;
+    --red-bg: #2A0F0A;
+    --border: #2E2C29;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+    --shadow-lg: 0 2px 8px rgba(0,0,0,0.4), 0 12px 32px rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F0F0E;
+  --bg-card: #1A1917;
+  --bg-subtle: #232220;
+  --fg: #F0EDE8;
+  --fg-2: #B0ADA8;
+  --fg-3: #6A6762;
+  --accent: #5B82F5;
+  --accent-bg: #1A2340;
+  --accent-fg: #A0B8FF;
+  --green: #3DC878;
+  --green-bg: #0D2518;
+  --amber: #FFB347;
+  --amber-bg: #2A1800;
+  --red: #FF6B5B;
+  --red-bg: #2A0F0A;
+  --border: #2E2C29;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+  --shadow-lg: 0 2px 8px rgba(0,0,0,0.4), 0 12px 32px rgba(0,0,0,0.3);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+.page-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-block: 48px 80px;
+}
+
+/* HEADER */
+.page-header {
+  margin-bottom: 56px;
+}
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin: 0 0 20px 0;
+  text-wrap: balance;
+}
+.subtitle {
+  font-size: 17px;
+  color: var(--fg-2);
+  max-width: 580px;
+  line-height: 1.65;
+  margin: 0;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.badge-blue { background: var(--accent-bg); color: var(--accent-fg); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-neutral { background: var(--bg-subtle); color: var(--fg-2); }
+
+/* SECTION */
+section { margin-bottom: 56px; }
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  margin: 0 0 20px 0;
+  text-wrap: balance;
+}
+h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 0 0 4px 0;
+}
+
+/* CARDS */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* COMPETITOR TABLE */
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  overflow-x: auto;
+  display: block;
+}
+.comp-table th {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.comp-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-2);
+  vertical-align: top;
+}
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table tr:hover td { background: var(--bg-subtle); }
+.comp-table td:first-child { font-weight: 600; color: var(--fg); white-space: nowrap; }
+.check { color: var(--green); font-size: 14px; }
+.cross { color: var(--fg-3); font-size: 14px; }
+.star { color: var(--amber); font-size: 13px; font-weight: 700; }
+
+/* PHASE CARDS */
+.phase-list { display: flex; flex-direction: column; gap: 16px; }
+.phase-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.phase-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.phase-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg);
+  flex: 1;
+  min-width: 0;
+}
+.phase-timeline {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.timeline-now { background: var(--accent-bg); color: var(--accent-fg); }
+.timeline-q2 { background: var(--green-bg); color: var(--green); }
+.timeline-q3 { background: var(--amber-bg); color: var(--amber); }
+.timeline-q4 { background: var(--bg-subtle); color: var(--fg-2); }
+.phase-body { padding: 18px 22px; }
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 20px;
+}
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--fg-2);
+  line-height: 1.4;
+}
+.feature-list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.phase-why {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--fg-2);
+  line-height: 1.5;
+}
+.phase-why strong { color: var(--fg); }
+
+/* WIN CARDS */
+.win-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.win-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.win-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.win-card h3 { font-size: 14px; margin-bottom: 6px; }
+.win-card p { font-size: 13px; color: var(--fg-2); margin: 0; line-height: 1.5; }
+
+/* PAIN CARDS */
+.pain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.pain-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.pain-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.pain-card h3 { font-size: 14px; color: var(--fg); margin-bottom: 6px; }
+.pain-card p { font-size: 13px; color: var(--fg-2); margin: 0; line-height: 1.5; }
+.pain-card .solution {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--green);
+  font-weight: 500;
+}
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0 0 56px 0;
+}
+
+/* STAT ROW */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 12px; color: var(--fg-3); margin-top: 3px; }
+
+/* FOOTER */
+.page-footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--fg-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+@media (max-width: 540px) {
+  .page-wrapper { padding-block: 32px 60px; }
+  h1 { font-size: 28px; }
+  .comp-table { font-size: 12px; }
+  .feature-list { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<div class="page-wrapper">
+
+  <header class="page-header">
+    <div class="eyebrow">Strategic Product Plan · 2026</div>
+    <h1>How Sujex Wins the Indian SMB Market</h1>
+    <p class="subtitle">A phased roadmap to build a production-ready ERP + CRM that outpaces MyBillBook, Vyapar, and Zoho Books — built on the multi-tenant, multi-branch architecture already in place.</p>
+    <div class="meta-row">
+      <span class="badge badge-blue">ERP + CRM</span>
+      <span class="badge badge-green">India-first</span>
+      <span class="badge badge-amber">GST-compliant</span>
+      <span class="badge badge-neutral">Multi-tenant SaaS</span>
+      <span class="badge badge-neutral">Phase 1 complete</span>
+    </div>
+  </header>
+
+  <!-- MARKET SNAPSHOT -->
+  <section>
+    <h2>Market Snapshot</h2>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">6.3Cr+</div>
+        <div class="stat-label">SMBs in India needing billing software</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1.5Cr</div>
+        <div class="stat-label">Businesses using Vyapar (top competitor)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">₹749/mo</div>
+        <div class="stat-label">Zoho Books Standard (cheapest full-stack option)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">71%</div>
+        <div class="stat-label">Manufacturers cite inventory inaccuracy as top pain</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="overflow-x:auto;">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>MyBillBook</th>
+              <th>Vyapar</th>
+              <th>Zoho Books</th>
+              <th>Tally</th>
+              <th>Sujex (target)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GST Invoicing</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="star">★ Build Phase 2</span></td>
+            </tr>
+            <tr>
+              <td>e-Invoicing (IRN)</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="star">★ Build Phase 4</span></td>
+            </tr>
+            <tr>
+              <td>Multi-branch / location</td>
+              <td><span class="cross">–</span></td>
+              <td><span class="cross">–</span></td>
+              <td>Partial</td>
+              <td>Separate files</td>
+              <td><span class="check">✓ Built in architecture</span></td>
+            </tr>
+            <tr>
+              <td>Multi-tenant SaaS</td>
+              <td><span class="cross">–</span></td>
+              <td><span class="cross">–</span></td>
+              <td>Partial</td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Built in architecture</span></td>
+            </tr>
+            <tr>
+              <td>CRM (leads, pipeline)</td>
+              <td>Basic</td>
+              <td><span class="cross">–</span></td>
+              <td>Basic contacts</td>
+              <td><span class="cross">–</span></td>
+              <td><span class="star">★ Build Phase 3</span></td>
+            </tr>
+            <tr>
+              <td>Inventory management</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td>Add-on</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="star">★ Build Phase 3</span></td>
+            </tr>
+            <tr>
+              <td>WhatsApp invoice sharing</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">–</span></td>
+              <td><span class="cross">–</span></td>
+              <td><span class="cross">–</span></td>
+              <td><span class="star">★ Build Phase 3</span></td>
+            </tr>
+            <tr>
+              <td>Role-based permissions</td>
+              <td>Basic</td>
+              <td>Basic</td>
+              <td>Basic</td>
+              <td>Basic</td>
+              <td><span class="check">✓ Built in architecture</span></td>
+            </tr>
+            <tr>
+              <td>API-first / integrations</td>
+              <td><span class="cross">–</span></td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="cross">–</span></td>
+              <td><span class="check">✓ Built in architecture</span></td>
+            </tr>
+            <tr>
+              <td>Offline mode</td>
+              <td>Partial</td>
+              <td><span class="check">✓ Strong</span></td>
+              <td><span class="cross">–</span></td>
+              <td>Desktop only</td>
+              <td><span class="star">★ Build Phase 5</span></td>
+            </tr>
+            <tr>
+              <td>Free / low-cost entry plan</td>
+              <td>Limited free</td>
+              <td>Free mobile</td>
+              <td>Free &lt;₹50L revenue</td>
+              <td>₹18,000 one-time</td>
+              <td><span class="star">★ Design in Phase 2</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- COMPETITOR WEAKNESSES -->
+  <section>
+    <h2>Where Competitors Fail — Sujex's Entry Points</h2>
+    <p style="color:var(--fg-2); margin:0 0 20px 0; font-size:14px;">These are confirmed gaps from real user reviews and market research. Each one is a door Sujex can walk through.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-label">MyBillBook gap</div>
+        <h3>No multi-branch visibility</h3>
+        <p>Owner at Branch A cannot see live stock or sales at Branch B without a phone call. Month-end is manual file merging.</p>
+        <div class="solution">→ Sujex has this in its architecture already</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-label">Vyapar gap</div>
+        <h3>No fixed asset accounting</h3>
+        <p>Users cannot track depreciation on fixed assets. Missing Trial Balance, Ledger reports. No multi-language support.</p>
+        <div class="solution">→ Add in Phase 4 accounting module</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-label">Zoho Books gap</div>
+        <h3>Too complex for small traders</h3>
+        <p>Zoho is built for depth, not speed. Small shops need an invoice in 15 seconds, not a 7-step form. ₹749/month is steep.</p>
+        <div class="solution">→ Sujex's fast-invoice flow in Phase 2</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-label">All competitors gap</div>
+        <h3>Fragmented customer records</h3>
+        <p>A customer who buys at Branch A is treated as a new customer at Branch B. No unified purchase history or loyalty tracking.</p>
+        <div class="solution">→ Sujex's unified CRM across branches</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-label">Vyapar / MyBillBook gap</div>
+        <h3>Poor support + manual workarounds</h3>
+        <p>Users report basic accounting errors being told to "adjust manually." Telephonic support is weak across both apps.</p>
+        <div class="solution">→ Sujex can win on support quality</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-label">All competitors gap</div>
+        <h3>No real CRM pipeline</h3>
+        <p>None of the top billing apps have a lead-to-deal CRM pipeline. Businesses use WhatsApp + Excel for sales tracking.</p>
+        <div class="solution">→ Sujex's built-in CRM in Phase 3</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PHASES -->
+  <section>
+    <h2>Build Roadmap — 5 Phases to Market Leadership</h2>
+    <p style="color:var(--fg-2); margin:0 0 24px 0; font-size:14px;">Phase 1 (foundation) is complete. The goal is a shippable, paying-customer product by end of Phase 2, with competitive parity by Phase 3.</p>
+    <div class="phase-list">
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <span class="phase-num">Phase 1</span>
+          <span class="phase-title">Foundation — Multi-tenant Architecture</span>
+          <span class="phase-timeline timeline-now">✓ Done</span>
+        </div>
+        <div class="phase-body">
+          <ul class="feature-list">
+            <li>Multi-tenant row-level isolation</li>
+            <li>JWT + refresh token auth</li>
+            <li>Role &amp; permission system</li>
+            <li>Company + branch entities</li>
+            <li>Subscription plan modules</li>
+            <li>Platform admin vs tenant separation</li>
+            <li>Clean architecture (Domain/App/Infra/API)</li>
+            <li>Next.js frontend scaffold</li>
+          </ul>
+          <div class="phase-why"><strong>Status:</strong> Backend domain entities and identity system are built. Frontend is a landing page only. No business functionality exists yet.</div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <span class="phase-num">Phase 2</span>
+          <span class="phase-title">Core Billing — The Minimum Sellable Product</span>
+          <span class="phase-timeline timeline-now">Build Now</span>
+        </div>
+        <div class="phase-body">
+          <ul class="feature-list">
+            <li>Party management (customers + vendors)</li>
+            <li>Product / item catalog with HSN codes</li>
+            <li>GST tax rate configuration</li>
+            <li>Invoice creation (GST + non-GST)</li>
+            <li>Invoice PDF generation + download</li>
+            <li>WhatsApp share link for invoices</li>
+            <li>Payment recording against invoices</li>
+            <li>Outstanding receivables tracking</li>
+            <li>Purchase orders (basic)</li>
+            <li>Credit / debit notes</li>
+            <li>Dashboard: receivables, payables, cash flow</li>
+            <li>Pricing page + free trial flow</li>
+          </ul>
+          <div class="phase-why"><strong>Why this first:</strong> This is the minimum needed to get a paying customer. MyBillBook and Vyapar both win today because they can do this. Without invoicing, Sujex has nothing to show users. Target: <strong>first paying customer within this phase</strong>.</div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <span class="phase-num">Phase 3</span>
+          <span class="phase-title">Inventory + CRM — Pull Ahead of MyBillBook</span>
+          <span class="phase-timeline timeline-q2">After Phase 2</span>
+        </div>
+        <div class="phase-body">
+          <ul class="feature-list">
+            <li>Real-time stock management</li>
+            <li>Low-stock alerts</li>
+            <li>Stock adjustments + transfer between branches</li>
+            <li>Barcode / QR support</li>
+            <li>Expense tracking</li>
+            <li>Vendor payments + aging report</li>
+            <li>CRM: contact timeline + notes</li>
+            <li>CRM: lead pipeline (Kanban)</li>
+            <li>CRM: follow-up reminders</li>
+            <li>WhatsApp Business API integration</li>
+            <li>Payment reminders via WhatsApp/SMS</li>
+            <li>Multi-branch stock view (Sujex exclusive)</li>
+            <li>Consolidated P&amp;L across branches</li>
+          </ul>
+          <div class="phase-why"><strong>Why this next:</strong> This is where Sujex starts beating the competition. No competitor has multi-branch CRM with unified inventory. The WhatsApp integration alone can be a key acquisition driver for Indian SMBs.</div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <span class="phase-num">Phase 4</span>
+          <span class="phase-title">GST Compliance + Full Accounting</span>
+          <span class="phase-timeline timeline-q3">Month 6–9</span>
+        </div>
+        <div class="phase-body">
+          <ul class="feature-list">
+            <li>GSTR-1, GSTR-3B report generation</li>
+            <li>e-Invoicing (IRN generation via IRP)</li>
+            <li>e-Way Bill generation</li>
+            <li>Bank reconciliation</li>
+            <li>Trial balance + ledger view</li>
+            <li>Balance sheet + P&amp;L statement</li>
+            <li>Fixed asset tracking + depreciation</li>
+            <li>TDS / TCS tracking</li>
+            <li>Bill-wise profit report</li>
+            <li>20+ pre-built business reports</li>
+          </ul>
+          <div class="phase-why"><strong>Why this phase:</strong> This is where Sujex stops being a billing app and becomes a full accounting + ERP tool. e-Invoicing (IRN) is mandatory for businesses above ₹5 Cr turnover — this unlocks the mid-market. Fixed asset accounting is a confirmed gap in Vyapar that users complain about.</div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <span class="phase-num">Phase 5</span>
+          <span class="phase-title">HR, Payroll + Mobile — Full Platform</span>
+          <span class="phase-timeline timeline-q4">Month 9–12</span>
+        </div>
+        <div class="phase-body">
+          <ul class="feature-list">
+            <li>Staff attendance tracking</li>
+            <li>Basic payroll calculation</li>
+            <li>Offline mode (PWA — mobile-first)</li>
+            <li>Native mobile app (React Native)</li>
+            <li>Manufacturer module (BOM, production orders)</li>
+            <li>Distributor / channel management</li>
+            <li>Customer portal (self-service invoices)</li>
+            <li>API access for integrations</li>
+            <li>Webhook support</li>
+            <li>Marketplace / plugin system</li>
+          </ul>
+          <div class="phase-why"><strong>Why this last:</strong> HR and payroll are complex and risky to rush. Offline mode (PWA) requires significant engineering. The mobile app + customer portal make Sujex sticky — once a business uses these, switching costs are very high. The plugin API opens revenue opportunities.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- DIFFERENTIATION -->
+  <section>
+    <h2>How Sujex Wins — Unfair Advantages</h2>
+    <p style="color:var(--fg-2); margin:0 0 20px 0; font-size:14px;">These are advantages competitors cannot easily copy because they require architectural decisions made at day one.</p>
+    <div class="win-grid">
+      <div class="win-card">
+        <div class="win-icon">🏢</div>
+        <h3>True Multi-Branch</h3>
+        <p>One login. See all branches' stock, sales, and outstanding in a single dashboard. No other Indian billing app does this natively. Targets distributors, chains, and franchise businesses.</p>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">🔐</div>
+        <h3>Granular Roles</h3>
+        <p>MyBillBook and Vyapar have 2–3 fixed roles. Sujex's permission system supports custom roles per branch per company. A salesperson at Branch A cannot see Branch B's data.</p>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">🤝</div>
+        <h3>CRM + Billing Together</h3>
+        <p>No Indian billing app has a real CRM pipeline. Sujex combines invoice history, follow-up reminders, and lead tracking in one place. Sales teams will pay for this.</p>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">📲</div>
+        <h3>WhatsApp-First Comms</h3>
+        <p>Indian SMBs live on WhatsApp. Invoice sharing, payment reminders, and order confirmations via WhatsApp Business API — not SMS. This drives faster payments.</p>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">⚡</div>
+        <h3>API-First Platform</h3>
+        <p>Every feature is an API endpoint. Businesses can connect to Shopify, Amazon, or their custom POS. No competitor offers this at the SMB price point.</p>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">💰</div>
+        <h3>Module-Based Pricing</h3>
+        <p>A kirana store pays only for billing. A manufacturer pays for billing + inventory + production. Sujex's subscription plan + module architecture was built for this from day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- NEXT 30 DAYS -->
+  <section>
+    <h2>What to Build in the Next 30 Days</h2>
+    <p style="color:var(--fg-2); margin:0 0 20px 0; font-size:14px;">The most important thing right now is getting to a working product. Start with these in order.</p>
+    <div class="card-grid">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:var(--accent-bg);color:var(--accent-fg);font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:0.06em">WEEK 1–2</span>
+        </div>
+        <h3>Party + Product Master</h3>
+        <p style="font-size:13px;color:var(--fg-2);margin:6px 0 0 0;line-height:1.5">Customers, vendors, products with HSN codes + GST rates. This is the foundation every other feature depends on.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:var(--accent-bg);color:var(--accent-fg);font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:0.06em">WEEK 2–3</span>
+        </div>
+        <h3>Invoice Creation Flow</h3>
+        <p style="font-size:13px;color:var(--fg-2);margin:6px 0 0 0;line-height:1.5">Create a GST invoice, auto-calculate taxes, generate PDF, copy WhatsApp share link. The core user job-to-be-done.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:var(--green-bg);color:var(--green);font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:0.06em">WEEK 3–4</span>
+        </div>
+        <h3>Payments + Dashboard</h3>
+        <p style="font-size:13px;color:var(--fg-2);margin:6px 0 0 0;line-height:1.5">Record payments against invoices. Build a home dashboard showing total receivables, overdue, and recent transactions.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="background:var(--amber-bg);color:var(--amber);font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:0.06em">PARALLEL</span>
+        </div>
+        <h3>AppDbContext + Migrations</h3>
+        <p style="font-size:13px;color:var(--fg-2);margin:6px 0 0 0;line-height:1.5">Phase 1 checklist shows AppDbContext, migrations, and tenant middleware are still pending. These must be done before any feature work.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PRICING STRATEGY -->
+  <section>
+    <h2>Pricing Strategy to Win Market Share</h2>
+    <div class="card-grid">
+      <div class="card" style="border-left: 3px solid var(--fg-3);">
+        <div class="eyebrow" style="font-size:10px;margin-bottom:8px">Free</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--fg);margin-bottom:6px;">₹0</div>
+        <p style="font-size:13px;color:var(--fg-2);margin:0;line-height:1.5">1 company, 1 user, 50 invoices/month. No inventory, no reports. Enough to hook small shops. Zoho's free tier is the benchmark.</p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--accent);">
+        <div class="eyebrow" style="font-size:10px;margin-bottom:8px;color:var(--accent)">Starter</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--fg);margin-bottom:6px;">₹499<span style="font-size:14px;font-weight:400;color:var(--fg-3)">/mo</span></div>
+        <p style="font-size:13px;color:var(--fg-2);margin:0;line-height:1.5">Unlimited invoices, 1 branch, 3 users, inventory, GST reports. Beats MyBillBook's ₹3,490/year (₹290/mo equivalent) on features.</p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--green);">
+        <div class="eyebrow" style="font-size:10px;margin-bottom:8px;color:var(--green)">Growth</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--fg);margin-bottom:6px;">₹1,299<span style="font-size:14px;font-weight:400;color:var(--fg-3)">/mo</span></div>
+        <p style="font-size:13px;color:var(--fg-2);margin:0;line-height:1.5">Multi-branch, CRM pipeline, WhatsApp integration, e-Invoicing, 10 users. No competitor offers this bundle at this price.</p>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--amber);">
+        <div class="eyebrow" style="font-size:10px;margin-bottom:8px;color:var(--amber)">Enterprise</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--fg);margin-bottom:6px;">Custom</div>
+        <p style="font-size:13px;color:var(--fg-2);margin:0;line-height:1.5">Unlimited branches, payroll, manufacturer module, API access, dedicated support. For distributors and chains with 20+ users.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer">
+    <span>Sujex Product Strategy · November 2026</span>
+    <span>Sources: Capterra, GetApp, SaaSworthy, Google Play reviews, BSquare ERP Report 2026</span>
+  </div>
+
+</div>
+</html>
